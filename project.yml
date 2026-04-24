@@ -1,0 +1,53 @@
+name: Penfold
+options:
+  bundleIdPrefix: com.penfold
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+targets:
+
+  Penfold:
+    type: framework
+    platform: macOS
+    sources:
+      - path: Sources/Penfold
+    settings:
+      base:
+        SWIFT_VERSION: "5.10"
+        PRODUCT_BUNDLE_IDENTIFIER: com.penfold.Penfold
+        DEFINES_MODULE: YES
+
+  PenfoldApp:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/PenfoldTestApp
+    dependencies:
+      - target: Penfold
+    settings:
+      base:
+        SWIFT_VERSION: "5.10"
+        PRODUCT_BUNDLE_IDENTIFIER: com.penfold.PenfoldApp
+        INFOPLIST_FILE: Sources/PenfoldTestApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Sources/PenfoldTestApp/PenfoldApp.entitlements
+        CODE_SIGN_IDENTITY: "-"
+    postCompileScripts: []
+
+  PenfoldTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/PenfoldTests
+        excludes:
+          - Fixtures/**
+      - path: Tests/PenfoldTests/Fixtures
+        type: folder
+    dependencies:
+      - target: Penfold
+    settings:
+      base:
+        SWIFT_VERSION: "5.10"
+        PRODUCT_BUNDLE_IDENTIFIER: com.penfold.PenfoldTests
+        TEST_HOST: ""
+        BUNDLE_LOADER: ""
