@@ -1,0 +1,740 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04C21CB526CC7FDA1E5F3F0A /* ThemeProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 04F89825E627921AFBC3C65C /* ThemeProtocol.swift */; };
+		07C7D6206B9FA2FCACAD68EA /* EditBehaviourTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CBB71A6B7FC5B1EBAB37474 /* EditBehaviourTests.swift */; };
+		0938CFAC2C220EBE31F5F68C /* EditBehaviour.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8E01130C15D4E60627CB8B8 /* EditBehaviour.swift */; };
+		131CC59E6E0703AFFEB4D19A /* PlatformBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FCB2275E15090B946454C16 /* PlatformBridge.swift */; };
+		132DA479AB1B0BB9E1EA32AD /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2791C6795329A2FF21BB6F6 /* AppDelegate.swift */; };
+		208B9B188C4F988CBB58B085 /* Penfold.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 2B1221B577EECA798A43E630 /* Penfold.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		210BCF0D87905F81A2A4C600 /* SyntaxHighlighter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C409FD3F6E1F16D1244E0DAA /* SyntaxHighlighter.swift */; };
+		2C5BBDBE5E15682FB925B063 /* MMDDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97223475B8CAF40244848E85 /* MMDDocument.swift */; };
+		2F8AB7DC4BBD58E552DB3C57 /* RoundtripTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D4AB8571FCC751CBFCD6FB /* RoundtripTests.swift */; };
+		3F4AAD1A11262064E87196F5 /* Penfold.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2B1221B577EECA798A43E630 /* Penfold.framework */; };
+		437E7E2D2091F13CA126C3E1 /* MMDLayoutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3D528BAE08C42CE7A2EE487 /* MMDLayoutManager.swift */; };
+		60F6EFF73CB69881A6328376 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F2165D39E9E1949CBC18822 /* ContentView.swift */; };
+		616AE6C5DFC3F82FC13C0108 /* Penfold.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2B1221B577EECA798A43E630 /* Penfold.framework */; };
+		63E48E160B19C2D2F9AE029E /* AttributedStringRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A62BC76C677753A789C3DD68 /* AttributedStringRenderer.swift */; };
+		65C57959E741A4F69084E38F /* FixtureLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D1B490F93CFA81EE5C1FA4E /* FixtureLoader.swift */; };
+		6665A8BC090A01BBED83381C /* SelectionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0527638FAA61BEA5434C634 /* SelectionModel.swift */; };
+		6840163774C95BDA103EA494 /* Fixtures in Resources */ = {isa = PBXBuildFile; fileRef = DD685D40E24AE87BCDA47AC6 /* Fixtures */; };
+		685A47761C93D647C1E0C08D /* UndoCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9540B36A818921C25CB10AEF /* UndoCoordinator.swift */; };
+		6B59256CE53319035DB00108 /* RenderingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC96CC90324E658841479AB7 /* RenderingTests.swift */; };
+		70FAC55F5C1950A4435AE258 /* NodeAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3331A390AC29E332F1F4C034 /* NodeAttributes.swift */; };
+		809E45CF40B33D6D38FCC048 /* DefaultTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FF27F156D9CFF02CE8FB971 /* DefaultTheme.swift */; };
+		89FD938CCD08D930914230CE /* Penfold.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 2B1221B577EECA798A43E630 /* Penfold.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		AC0AE396C95DC3881A7594E0 /* UndoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A44C6CC02B22BDCDCF1D20A2 /* UndoTests.swift */; };
+		B084CCE15A1D3B8886CAF1FA /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA7306D070F97FF9546663D /* main.swift */; };
+		C217BD244AC728EC1A836713 /* HTMLExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C15F9D09B541859D7334869 /* HTMLExporter.swift */; };
+		C4DA693D25863B3FA016F0F0 /* IncrementalParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E118BFFFCBA02F732C83EA9E /* IncrementalParser.swift */; };
+		CDDC0601F01ABA66831736C4 /* HTMLNormalizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28F586D3EE83FD8690E546C5 /* HTMLNormalizer.swift */; };
+		CEBDAA434551CB8D7720D0D7 /* ParseContext.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAD9665F40EE0505093E29C4 /* ParseContext.swift */; };
+		D71B4563F879EF4A0879895B /* MMDFlavour.swift in Sources */ = {isa = PBXBuildFile; fileRef = AED1DED16596B0ABB554C369 /* MMDFlavour.swift */; };
+		D9D390FBF6733EFD28D12983 /* ParserTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5877F75CCC99F8194E1091A /* ParserTests.swift */; };
+		EC222F347F2C5727C148E70D /* MMDTextView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C506EB49BB8408967576475 /* MMDTextView.swift */; };
+		EC74413BC495A699997480F4 /* ASTNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42B49647B30261445623BE22 /* ASTNode.swift */; };
+		F42C20A010A4F51D5C032042 /* MMDParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D0A5DA3C1C99FE7EBDE3AE2 /* MMDParser.swift */; };
+		FB2637BDE5E486F56BBAD834 /* MMDTextStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DACAABB6F3BA3BBACC30821E /* MMDTextStorage.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		CE1C4D94C728E8B77B8FBB70 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FDB20368A787B6977F117A3C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BCD3F4498DC6ED46CBB0AF9E;
+			remoteInfo = Penfold;
+		};
+		F8F4CC1B12938B5235714E32 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FDB20368A787B6977F117A3C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BCD3F4498DC6ED46CBB0AF9E;
+			remoteInfo = Penfold;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C72BC44B8B7CEF712FFF49A8 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				208B9B188C4F988CBB58B085 /* Penfold.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE858D85904F6BCD16D1CE28 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				89FD938CCD08D930914230CE /* Penfold.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		04F89825E627921AFBC3C65C /* ThemeProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThemeProtocol.swift; sourceTree = "<group>"; };
+		1FF27F156D9CFF02CE8FB971 /* DefaultTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultTheme.swift; sourceTree = "<group>"; };
+		28F586D3EE83FD8690E546C5 /* HTMLNormalizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLNormalizer.swift; sourceTree = "<group>"; };
+		2B1221B577EECA798A43E630 /* Penfold.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Penfold.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		2F2165D39E9E1949CBC18822 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		3331A390AC29E332F1F4C034 /* NodeAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeAttributes.swift; sourceTree = "<group>"; };
+		3FCB2275E15090B946454C16 /* PlatformBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformBridge.swift; sourceTree = "<group>"; };
+		42B49647B30261445623BE22 /* ASTNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ASTNode.swift; sourceTree = "<group>"; };
+		4D0A5DA3C1C99FE7EBDE3AE2 /* MMDParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMDParser.swift; sourceTree = "<group>"; };
+		5967E475313FAC83F2CB10D6 /* PenfoldApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = PenfoldApp.entitlements; sourceTree = "<group>"; };
+		5C506EB49BB8408967576475 /* MMDTextView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMDTextView.swift; sourceTree = "<group>"; };
+		5FA7306D070F97FF9546663D /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		6B249656AC88A75A6CE0CF9E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		6CBB71A6B7FC5B1EBAB37474 /* EditBehaviourTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditBehaviourTests.swift; sourceTree = "<group>"; };
+		6D1B490F93CFA81EE5C1FA4E /* FixtureLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FixtureLoader.swift; sourceTree = "<group>"; };
+		725B0F4C7A08599842455501 /* PenfoldApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PenfoldApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		7C15F9D09B541859D7334869 /* HTMLExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTMLExporter.swift; sourceTree = "<group>"; };
+		7D4AC38CF609F453D4ABD04C /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = App.xcconfig; sourceTree = "<group>"; };
+		7FBD2CD6AC438A509D091E40 /* PenfoldTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PenfoldTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		9540B36A818921C25CB10AEF /* UndoCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoCoordinator.swift; sourceTree = "<group>"; };
+		97223475B8CAF40244848E85 /* MMDDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMDDocument.swift; sourceTree = "<group>"; };
+		A0527638FAA61BEA5434C634 /* SelectionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectionModel.swift; sourceTree = "<group>"; };
+		A44C6CC02B22BDCDCF1D20A2 /* UndoTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UndoTests.swift; sourceTree = "<group>"; };
+		A62BC76C677753A789C3DD68 /* AttributedStringRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AttributedStringRenderer.swift; sourceTree = "<group>"; };
+		AAD9665F40EE0505093E29C4 /* ParseContext.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParseContext.swift; sourceTree = "<group>"; };
+		AC96CC90324E658841479AB7 /* RenderingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RenderingTests.swift; sourceTree = "<group>"; };
+		AED1DED16596B0ABB554C369 /* MMDFlavour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMDFlavour.swift; sourceTree = "<group>"; };
+		B1D4AB8571FCC751CBFCD6FB /* RoundtripTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoundtripTests.swift; sourceTree = "<group>"; };
+		B2791C6795329A2FF21BB6F6 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C409FD3F6E1F16D1244E0DAA /* SyntaxHighlighter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyntaxHighlighter.swift; sourceTree = "<group>"; };
+		C5877F75CCC99F8194E1091A /* ParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParserTests.swift; sourceTree = "<group>"; };
+		D3D528BAE08C42CE7A2EE487 /* MMDLayoutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMDLayoutManager.swift; sourceTree = "<group>"; };
+		DACAABB6F3BA3BBACC30821E /* MMDTextStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MMDTextStorage.swift; sourceTree = "<group>"; };
+		DD685D40E24AE87BCDA47AC6 /* Fixtures */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Fixtures; path = Tests/PenfoldTests/Fixtures; sourceTree = SOURCE_ROOT; };
+		E118BFFFCBA02F732C83EA9E /* IncrementalParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IncrementalParser.swift; sourceTree = "<group>"; };
+		E8E01130C15D4E60627CB8B8 /* EditBehaviour.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditBehaviour.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3953220992275946ACE1D416 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				616AE6C5DFC3F82FC13C0108 /* Penfold.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAFC11BD0265E20EF80303BE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3F4AAD1A11262064E87196F5 /* Penfold.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		16764B67D4097E62CBAC4FCD /* PenfoldTestApp */ = {
+			isa = PBXGroup;
+			children = (
+				B2791C6795329A2FF21BB6F6 /* AppDelegate.swift */,
+				2F2165D39E9E1949CBC18822 /* ContentView.swift */,
+				6B249656AC88A75A6CE0CF9E /* Info.plist */,
+				5FA7306D070F97FF9546663D /* main.swift */,
+				5967E475313FAC83F2CB10D6 /* PenfoldApp.entitlements */,
+			);
+			path = PenfoldTestApp;
+			sourceTree = "<group>";
+		};
+		2B46FE9922F2FE9484E32228 /* PenfoldTests */ = {
+			isa = PBXGroup;
+			children = (
+				6CBB71A6B7FC5B1EBAB37474 /* EditBehaviourTests.swift */,
+				6D1B490F93CFA81EE5C1FA4E /* FixtureLoader.swift */,
+				DD685D40E24AE87BCDA47AC6 /* Fixtures */,
+				28F586D3EE83FD8690E546C5 /* HTMLNormalizer.swift */,
+				C5877F75CCC99F8194E1091A /* ParserTests.swift */,
+				AC96CC90324E658841479AB7 /* RenderingTests.swift */,
+				B1D4AB8571FCC751CBFCD6FB /* RoundtripTests.swift */,
+				A44C6CC02B22BDCDCF1D20A2 /* UndoTests.swift */,
+			);
+			path = PenfoldTests;
+			sourceTree = "<group>";
+		};
+		31351349C7ACA0510E8504FD /* Penfold */ = {
+			isa = PBXGroup;
+			children = (
+				A8C5B3F47F2F01829EFCE1D4 /* Core */,
+				CEF47F34B5478A9B7805689E /* Editing */,
+				A8F7DF48856D8EC3D994103A /* Export */,
+				CB8B0B59AE40897301D3AC76 /* Rendering */,
+				DD701ED073C04789975B4AC9 /* TextView */,
+			);
+			path = Penfold;
+			sourceTree = "<group>";
+		};
+		3F45204B83E23CBF807EEBD6 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				2B46FE9922F2FE9484E32228 /* PenfoldTests */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		9FE67DA8653C10F0DB9F4865 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				31351349C7ACA0510E8504FD /* Penfold */,
+				16764B67D4097E62CBAC4FCD /* PenfoldTestApp */,
+			);
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		A082962DD31C63B5A85DD445 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				7D4AC38CF609F453D4ABD04C /* App.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		A8C5B3F47F2F01829EFCE1D4 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				42B49647B30261445623BE22 /* ASTNode.swift */,
+				E118BFFFCBA02F732C83EA9E /* IncrementalParser.swift */,
+				97223475B8CAF40244848E85 /* MMDDocument.swift */,
+				AED1DED16596B0ABB554C369 /* MMDFlavour.swift */,
+				4D0A5DA3C1C99FE7EBDE3AE2 /* MMDParser.swift */,
+				AAD9665F40EE0505093E29C4 /* ParseContext.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		A8F7DF48856D8EC3D994103A /* Export */ = {
+			isa = PBXGroup;
+			children = (
+				7C15F9D09B541859D7334869 /* HTMLExporter.swift */,
+			);
+			path = Export;
+			sourceTree = "<group>";
+		};
+		B2594BD6EAF8532A32C18B2C /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2B1221B577EECA798A43E630 /* Penfold.framework */,
+				725B0F4C7A08599842455501 /* PenfoldApp.app */,
+				7FBD2CD6AC438A509D091E40 /* PenfoldTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CB8B0B59AE40897301D3AC76 /* Rendering */ = {
+			isa = PBXGroup;
+			children = (
+				A62BC76C677753A789C3DD68 /* AttributedStringRenderer.swift */,
+				1FF27F156D9CFF02CE8FB971 /* DefaultTheme.swift */,
+				3331A390AC29E332F1F4C034 /* NodeAttributes.swift */,
+				04F89825E627921AFBC3C65C /* ThemeProtocol.swift */,
+			);
+			path = Rendering;
+			sourceTree = "<group>";
+		};
+		CEF47F34B5478A9B7805689E /* Editing */ = {
+			isa = PBXGroup;
+			children = (
+				E8E01130C15D4E60627CB8B8 /* EditBehaviour.swift */,
+				A0527638FAA61BEA5434C634 /* SelectionModel.swift */,
+				9540B36A818921C25CB10AEF /* UndoCoordinator.swift */,
+			);
+			path = Editing;
+			sourceTree = "<group>";
+		};
+		DD701ED073C04789975B4AC9 /* TextView */ = {
+			isa = PBXGroup;
+			children = (
+				D3D528BAE08C42CE7A2EE487 /* MMDLayoutManager.swift */,
+				DACAABB6F3BA3BBACC30821E /* MMDTextStorage.swift */,
+				5C506EB49BB8408967576475 /* MMDTextView.swift */,
+				3FCB2275E15090B946454C16 /* PlatformBridge.swift */,
+				C409FD3F6E1F16D1244E0DAA /* SyntaxHighlighter.swift */,
+			);
+			path = TextView;
+			sourceTree = "<group>";
+		};
+		FAF4DEAF8E4BC97BB4A5F9D2 = {
+			isa = PBXGroup;
+			children = (
+				A082962DD31C63B5A85DD445 /* Config */,
+				9FE67DA8653C10F0DB9F4865 /* Sources */,
+				3F45204B83E23CBF807EEBD6 /* Tests */,
+				B2594BD6EAF8532A32C18B2C /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6B161271CFB09204E32CC21E /* PenfoldTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FC0F16B6A1E44AF5CB7694F7 /* Build configuration list for PBXNativeTarget "PenfoldTests" */;
+			buildPhases = (
+				B37D7DDF593CE9340D0FD181 /* Sources */,
+				6A9B05DE3FEEA0B5D403F13F /* Resources */,
+				3953220992275946ACE1D416 /* Frameworks */,
+				C72BC44B8B7CEF712FFF49A8 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E599267B74B30974BFBDD220 /* PBXTargetDependency */,
+			);
+			name = PenfoldTests;
+			packageProductDependencies = (
+			);
+			productName = PenfoldTests;
+			productReference = 7FBD2CD6AC438A509D091E40 /* PenfoldTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		BCD3F4498DC6ED46CBB0AF9E /* Penfold */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 55A11341DB8FE58A6FF03155 /* Build configuration list for PBXNativeTarget "Penfold" */;
+			buildPhases = (
+				85B40F2CD9E9785C7A3EBD6E /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Penfold;
+			packageProductDependencies = (
+			);
+			productName = Penfold;
+			productReference = 2B1221B577EECA798A43E630 /* Penfold.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+		EEC3B6D1272BFB22F0AA2949 /* PenfoldApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4C6640B5E21C9C0D495A9D30 /* Build configuration list for PBXNativeTarget "PenfoldApp" */;
+			buildPhases = (
+				FA58C2882127C3DA08764330 /* Sources */,
+				AAFC11BD0265E20EF80303BE /* Frameworks */,
+				EE858D85904F6BCD16D1CE28 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C9024ECA678565C43A666DFF /* PBXTargetDependency */,
+			);
+			name = PenfoldApp;
+			packageProductDependencies = (
+			);
+			productName = PenfoldApp;
+			productReference = 725B0F4C7A08599842455501 /* PenfoldApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FDB20368A787B6977F117A3C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					EEC3B6D1272BFB22F0AA2949 = {
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = D8340ED6786BC76CE4DFBD77 /* Build configuration list for PBXProject "Penfold" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = FAF4DEAF8E4BC97BB4A5F9D2;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = B2594BD6EAF8532A32C18B2C /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				BCD3F4498DC6ED46CBB0AF9E /* Penfold */,
+				EEC3B6D1272BFB22F0AA2949 /* PenfoldApp */,
+				6B161271CFB09204E32CC21E /* PenfoldTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6A9B05DE3FEEA0B5D403F13F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6840163774C95BDA103EA494 /* Fixtures in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		85B40F2CD9E9785C7A3EBD6E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EC74413BC495A699997480F4 /* ASTNode.swift in Sources */,
+				63E48E160B19C2D2F9AE029E /* AttributedStringRenderer.swift in Sources */,
+				809E45CF40B33D6D38FCC048 /* DefaultTheme.swift in Sources */,
+				0938CFAC2C220EBE31F5F68C /* EditBehaviour.swift in Sources */,
+				C217BD244AC728EC1A836713 /* HTMLExporter.swift in Sources */,
+				C4DA693D25863B3FA016F0F0 /* IncrementalParser.swift in Sources */,
+				2C5BBDBE5E15682FB925B063 /* MMDDocument.swift in Sources */,
+				D71B4563F879EF4A0879895B /* MMDFlavour.swift in Sources */,
+				437E7E2D2091F13CA126C3E1 /* MMDLayoutManager.swift in Sources */,
+				F42C20A010A4F51D5C032042 /* MMDParser.swift in Sources */,
+				FB2637BDE5E486F56BBAD834 /* MMDTextStorage.swift in Sources */,
+				EC222F347F2C5727C148E70D /* MMDTextView.swift in Sources */,
+				70FAC55F5C1950A4435AE258 /* NodeAttributes.swift in Sources */,
+				CEBDAA434551CB8D7720D0D7 /* ParseContext.swift in Sources */,
+				131CC59E6E0703AFFEB4D19A /* PlatformBridge.swift in Sources */,
+				6665A8BC090A01BBED83381C /* SelectionModel.swift in Sources */,
+				210BCF0D87905F81A2A4C600 /* SyntaxHighlighter.swift in Sources */,
+				04C21CB526CC7FDA1E5F3F0A /* ThemeProtocol.swift in Sources */,
+				685A47761C93D647C1E0C08D /* UndoCoordinator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B37D7DDF593CE9340D0FD181 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				07C7D6206B9FA2FCACAD68EA /* EditBehaviourTests.swift in Sources */,
+				65C57959E741A4F69084E38F /* FixtureLoader.swift in Sources */,
+				CDDC0601F01ABA66831736C4 /* HTMLNormalizer.swift in Sources */,
+				D9D390FBF6733EFD28D12983 /* ParserTests.swift in Sources */,
+				6B59256CE53319035DB00108 /* RenderingTests.swift in Sources */,
+				2F8AB7DC4BBD58E552DB3C57 /* RoundtripTests.swift in Sources */,
+				AC0AE396C95DC3881A7594E0 /* UndoTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FA58C2882127C3DA08764330 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				132DA479AB1B0BB9E1EA32AD /* AppDelegate.swift in Sources */,
+				60F6EFF73CB69881A6328376 /* ContentView.swift in Sources */,
+				B084CCE15A1D3B8886CAF1FA /* main.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C9024ECA678565C43A666DFF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BCD3F4498DC6ED46CBB0AF9E /* Penfold */;
+			targetProxy = F8F4CC1B12938B5235714E32 /* PBXContainerItemProxy */;
+		};
+		E599267B74B30974BFBDD220 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BCD3F4498DC6ED46CBB0AF9E /* Penfold */;
+			targetProxy = CE1C4D94C728E8B77B8FBB70 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		06F1890B400C878612E127AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7D4AC38CF609F453D4ABD04C /* App.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Sources/PenfoldTestApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.10;
+			};
+			name = Debug;
+		};
+		0AFCE4A4CAAA87B517011880 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		1884C9E27A0F2988D06EA63D /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7D4AC38CF609F453D4ABD04C /* App.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Sources/PenfoldTestApp/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.10;
+			};
+			name = Release;
+		};
+		3E1FDD6096C948C43C89387B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.penfold.PenfoldTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.10;
+				TEST_HOST = "";
+			};
+			name = Debug;
+		};
+		90CCB5C9A9AF925929767F29 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.penfold.PenfoldTests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.10;
+				TEST_HOST = "";
+			};
+			name = Release;
+		};
+		9F4738BF94F95D4C063E4C99 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.penfold.Penfold;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.10;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		B52C1EDD2BB9751EF8344DC5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.penfold.Penfold;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.10;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		F6AE7F1974F036912915A9B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		4C6640B5E21C9C0D495A9D30 /* Build configuration list for PBXNativeTarget "PenfoldApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				06F1890B400C878612E127AC /* Debug */,
+				1884C9E27A0F2988D06EA63D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		55A11341DB8FE58A6FF03155 /* Build configuration list for PBXNativeTarget "Penfold" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9F4738BF94F95D4C063E4C99 /* Debug */,
+				B52C1EDD2BB9751EF8344DC5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D8340ED6786BC76CE4DFBD77 /* Build configuration list for PBXProject "Penfold" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F6AE7F1974F036912915A9B4 /* Debug */,
+				0AFCE4A4CAAA87B517011880 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FC0F16B6A1E44AF5CB7694F7 /* Build configuration list for PBXNativeTarget "PenfoldTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E1FDD6096C948C43C89387B /* Debug */,
+				90CCB5C9A9AF925929767F29 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = FDB20368A787B6977F117A3C /* Project object */;
+}

@@ -1,8 +1,10 @@
 // MMDTextStorage.swift
 // Penfold — NSTextStorage subclass keeping source and AST in sync (§7)
 //
-// NOTE: NSTextStorage callbacks run on the main thread; we cache source locally
-// to avoid actor-isolated access and sync to MMDDocument asynchronously.
+// The backing NSMutableAttributedString always contains the raw markdown source
+// as its underlying string. Only attributes (font, colour) differ from plain text.
+// The AttributedStringRenderer is NOT used here — it transforms text and cannot
+// satisfy the NSTextStorage invariant that backing.string == string.
 
 import Foundation
 #if canImport(AppKit)
@@ -14,24 +16,28 @@ import UIKit
 final class MMDTextStorage: NSTextStorage {
 
     let document: MMDDocument
-    private let renderer: AttributedStringRenderer
-    /// Local backing store — kept in sync with document.source
+    private let theme: any MMDTheme
+    /// Backing store — underlying string always equals _source.
     private var backing: NSMutableAttributedString
-    /// Cached plain-text string, updated synchronously on every edit
+    /// Cached plain-text string, updated synchronously on every edit.
     private var _source: String
 
     init(document: MMDDocument, theme: any MMDTheme = DefaultTheme()) {
         self.document = document
-        self.renderer = AttributedStringRenderer(theme: theme)
-        self._source = ""
-        self.backing = NSMutableAttributedString()
+        self.theme = theme
+        let src = MainActor.assumeIsolated { document.source }
+        self._source = src
+        self.backing = NSMutableAttributedString(
+            string: src,
+            attributes: MMDTextStorage.defaultAttributes(theme: theme)
+        )
         super.init()
-        // Seed from document on the main actor
-        Task { @MainActor [weak self] in
-            guard let self else { return }
-            let rendered = renderer.render(document.ast)
-            self._source = document.source
-            self.backing = rendered.mutableCopy() as! NSMutableAttributedString
+        // Apply syntax highlighting asynchronously so the window opens immediately.
+        if !src.isEmpty {
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                self.applyHighlighting()
+            }
         }
     }
 
@@ -51,28 +57,32 @@ final class MMDTextStorage: NSTextStorage {
         at location: Int,
         effectiveRange range: NSRangePointer?
     ) -> [NSAttributedString.Key: Any] {
-        guard location < backing.length else {
-            range?.pointee = NSRange(location: location, length: 0)
-            return [:]
+        guard backing.length > 0, location < backing.length else {
+            range?.pointee = NSRange(location: location, length: max(1, (_source as NSString).length - location))
+            return MMDTextStorage.defaultAttributes(theme: theme)
         }
         return backing.attributes(at: location, effectiveRange: range)
     }
 
     override func replaceCharacters(in range: NSRange, with str: String) {
         beginEditing()
-        // Update the local plain-text cache synchronously
         if let swiftRange = Range(range, in: _source) {
             _source.replaceSubrange(swiftRange, with: str)
         }
         backing.replaceCharacters(in: range, with: str)
+        // Apply default attributes to the newly inserted text immediately so
+        // backing.length stays in sync with _source.utf16.count.
+        if (str as NSString).length > 0 {
+            let insertedRange = NSRange(location: range.location, length: (str as NSString).length)
+            backing.setAttributes(MMDTextStorage.defaultAttributes(theme: theme), range: insertedRange)
+        }
         let delta = (str as NSString).length - range.length
         edited(.editedCharacters, range: range, changeInLength: delta)
-        // Propagate to document asynchronously (document is @MainActor)
+        // Sync document and re-highlight asynchronously.
         Task { @MainActor [weak self] in
             guard let self else { return }
             document.replaceCharacters(in: range, with: str)
-            let rendered = renderer.render(document.ast)
-            self.backing = rendered.mutableCopy() as! NSMutableAttributedString
+            applyHighlighting()
         }
         endEditing()
     }
@@ -83,4 +93,30 @@ final class MMDTextStorage: NSTextStorage {
         edited(.editedAttributes, range: range, changeInLength: 0)
         endEditing()
     }
+
+    // MARK: Syntax highlighting
+
+    /// Re-apply visual attributes to the current source without changing the text.
+    /// Safe to call on the main actor at any time.
+    @MainActor
+    private func applyHighlighting() {
+        let src = _source
+        let srcLen = (src as NSString).length
+        guard srcLen > 0, srcLen == backing.length else { return }
+        let highlighted = SyntaxHighlighter.highlight(source: src, theme: theme)
+        guard highlighted.length == srcLen else { return }
+        beginEditing()
+        backing = highlighted.mutableCopy() as! NSMutableAttributedString
+        edited(.editedAttributes,
+               range: NSRange(location: 0, length: srcLen),
+               changeInLength: 0)
+        endEditing()
+    }
+
+    // MARK: Helpers
+
+    static func defaultAttributes(theme: any MMDTheme) -> [NSAttributedString.Key: Any] {
+        [.font: theme.bodyFont, .foregroundColor: theme.bodyColor]
+    }
 }
+

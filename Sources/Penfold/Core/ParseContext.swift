@@ -56,8 +56,6 @@ struct ParseContext {
     // MARK: - Block parsers
 
     private mutating func parseBlock() -> LocatedNode {
-        let startPos = pos
-
         // ATX heading
         if let heading = parseATXHeading() { return heading }
         // Setext heading (requires look-ahead — handled inside parseParagraph)
@@ -141,10 +139,9 @@ struct ParseContext {
         let lang = consumeLine().trimmingCharacters(in: .whitespaces)
         var content = ""
         while !isAtEnd {
-            let lineStart = pos
+            let savedLine = pos
             skipSpaces(max: 3)
             var closingFenceLen = 0
-            let closingSaved = pos
             while !isAtEnd, currentChar() == fence { advance(); closingFenceLen += 1 }
             if closingFenceLen >= fenceLen {
                 skipSpaces()
@@ -153,7 +150,7 @@ struct ParseContext {
                     break
                 }
             }
-            pos = lineStart
+            pos = savedLine
             content += consumeLine() + "\n"
         }
         let range = SourceRange(start: start, end: utf16Offset)
@@ -278,7 +275,6 @@ struct ParseContext {
         // Collect lines that look like table rows
         var rawLines: [String] = []
         while !isAtEnd {
-            let lineStart = pos
             let line = peekLine()
             if line.contains("|") || line.hasPrefix("|") {
                 _ = consumeLine()
@@ -335,7 +331,7 @@ struct ParseContext {
         var pairs: [MetadataPair] = []
         // Metadata: lines of "Key: Value" before first blank line
         while !isAtEnd {
-            let lineStart = pos
+            let savedMetaLine = pos
             let line = peekLine()
             if line.isEmpty { break }
             if let colonRange = line.range(of: ":") {
@@ -344,11 +340,11 @@ struct ParseContext {
                 // Keys must start with a letter and contain only letters, digits, spaces, hyphens, underscores
                 let validKey = !key.isEmpty && key.first?.isLetter == true &&
                     key.allSatisfy({ $0.isLetter || $0.isNumber || $0 == " " || $0 == "-" || $0 == "_" })
-                guard validKey else { pos = lineStart; break }
+                guard validKey else { pos = savedMetaLine; break }
                 _ = consumeLine()
                 pairs.append(MetadataPair(key: key, value: value))
             } else {
-                pos = lineStart; break
+                pos = savedMetaLine; break
             }
         }
         guard !pairs.isEmpty else { pos = saved; return nil }
@@ -364,12 +360,12 @@ struct ParseContext {
         let start = utf16Offset
         var lines: [String] = []
         while !isAtEnd {
-            let lineStart = pos
+            let linePos = pos
             let line = peekLine()
             if line.isEmpty { break }
             // Check for setext heading underline on *next* line
             if !lines.isEmpty {
-                let next = peekLineAt(utf16.index(after: lineEnd(from: lineStart)))
+                let next = peekLineAt(utf16.index(after: lineEnd(from: linePos)))
                 if next.allSatisfy({ $0 == "=" }) && !next.isEmpty {
                     _ = consumeLine(); _ = consumeLine()
                     let combined = lines.joined(separator: " ")

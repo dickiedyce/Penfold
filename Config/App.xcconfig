@@ -1,0 +1,15 @@
+// App.xcconfig — PenfoldApp target settings
+// Signing.xcconfig is gitignored; copy from Config/Signing.xcconfig.template to enable signing.
+#include "Base.xcconfig"
+
+// Unsigned fallback — overridden by Signing.xcconfig when present
+CODE_SIGN_IDENTITY =
+CODE_SIGN_STYLE = Manual
+CODE_SIGNING_REQUIRED = NO
+CODE_SIGNING_ALLOWED = NO
+
+// Optional: create Config/Signing.xcconfig from the template to enable signing
+#include? "Signing.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = com.penfold.PenfoldApp
+INFOPLIST_FILE = Sources/PenfoldTestApp/Info.plist

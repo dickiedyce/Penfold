@@ -25,6 +25,7 @@ public final class MMDTextView: NSView {
     // MARK: Private
 
     private let innerTextView: InnerTextView
+    private let scrollView: NSScrollView
     private let storage: MMDTextStorage
     private let layoutManager: MMDLayoutManager
     private var textDelegate: TextDelegate?
@@ -47,6 +48,7 @@ public final class MMDTextView: NSView {
         lm.addTextContainer(container)
         storage.addLayoutManager(lm)
         self.innerTextView = InnerTextView(frame: .zero, textContainer: container)
+        self.scrollView = NSScrollView()
         super.init(frame: .zero)
         setupTextView()
     }
@@ -82,14 +84,29 @@ public final class MMDTextView: NSView {
     // MARK: Setup
 
     private func setupTextView() {
-        innerTextView.translatesAutoresizingMaskIntoConstraints = false
-        addSubview(innerTextView)
+        // Configure the scroll view
+        scrollView.translatesAutoresizingMaskIntoConstraints = false
+        scrollView.hasVerticalScroller = true
+        scrollView.hasHorizontalScroller = false
+        scrollView.autohidesScrollers = true
+        scrollView.borderType = .noBorder
+        addSubview(scrollView)
         NSLayoutConstraint.activate([
-            innerTextView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: configuration.horizontalPadding),
-            innerTextView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -configuration.horizontalPadding),
-            innerTextView.topAnchor.constraint(equalTo: topAnchor),
-            innerTextView.bottomAnchor.constraint(equalTo: bottomAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: trailingAnchor),
+            scrollView.topAnchor.constraint(equalTo: topAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: bottomAnchor),
         ])
+
+        // Size inner text view to scroll view's content area
+        innerTextView.minSize = CGSize(width: 0, height: 0)
+        innerTextView.maxSize = CGSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
+        innerTextView.isVerticallyResizable = true
+        innerTextView.isHorizontallyResizable = false
+        innerTextView.autoresizingMask = [.width]
+        innerTextView.textContainerInset = CGSize(width: configuration.horizontalPadding, height: 8)
+
+        scrollView.documentView = innerTextView
 
         innerTextView.isRichText = false
         innerTextView.allowsUndo = true
@@ -120,7 +137,6 @@ public final class MMDTextView: NSView {
     @MainActor
     private func handleKeyEvent(_ event: NSEvent) {
         let editKey: EditKey
-        let characters = event.charactersIgnoringModifiers ?? ""
         let modifiers = event.modifierFlags
 
         switch event.keyCode {
@@ -192,6 +208,7 @@ private final class TextDelegate: NSObject, NSTextViewDelegate {
     }
 
     func textDidChange(_ notification: Notification) {
+        print("[TextDelegate] textDidChange fired")
         Task { @MainActor [weak self] in self?.owner?.textDidChange() }
     }
 

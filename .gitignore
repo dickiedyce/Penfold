@@ -58,3 +58,6 @@ fastlane/test_output
 Thumbs.db
 ehthumbs.db
 Desktop.ini
+
+# Local signing secrets
+Config/Signing.xcconfig

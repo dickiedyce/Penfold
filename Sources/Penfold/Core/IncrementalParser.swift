@@ -15,7 +15,7 @@ public enum IncrementalParser {
         changeInLength: Int
     ) -> Range<Int>? {
         guard case .document(let children) = previous.node else { return nil }
-        var dirty: Range<Int>? = nil
+        let dirty: Range<Int>? = nil
         for (i, child) in children.enumerated() {
             let childNode = LocatedNode(
                 node: child,

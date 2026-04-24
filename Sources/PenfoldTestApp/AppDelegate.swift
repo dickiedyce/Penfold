@@ -12,10 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
 
-        let document = MMDDocument()
-        Task { @MainActor in
-            document.setSource(Self.sampleMarkdown)
-        }
+        let document = MMDDocument(source: Self.sampleMarkdown)
 
         let contentView = ContentView(document: document)
         let hostingController = NSHostingController(rootView: contentView)

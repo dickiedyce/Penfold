@@ -68,7 +68,7 @@ struct PreviewPane: View {
                     .padding(.vertical, 6)
                 Spacer()
                 Button("Refresh") {
-                    Task { await refreshHTML() }
+                    refreshHTML()
                 }
                 .controlSize(.small)
                 .padding(.trailing, 8)
@@ -76,16 +76,17 @@ struct PreviewPane: View {
             .background(.background)
             Divider()
             WebViewRepresentable(html: html)
-                .task { await refreshHTML() }
+                .onAppear { refreshHTML() }
                 .onReceive(document.$source) { _ in
-                    Task { await refreshHTML() }
+                    refreshHTML()
                 }
         }
     }
 
     @MainActor
-    private func refreshHTML() async {
-        html = await document.exportHTML()
+    private func refreshHTML() {
+        print("[PreviewPane] refreshHTML called")
+        html = document.exportHTML()
     }
 }
 
@@ -115,6 +116,7 @@ struct WebViewRepresentable: NSViewRepresentable {
     }
 
     func updateNSView(_ webView: WKWebView, context: Context) {
+        print("[WebViewRepresentable] updateNSView called, html.count=\(html.count)")
         webView.loadHTMLString(wrappedHTML, baseURL: nil)
     }
 
