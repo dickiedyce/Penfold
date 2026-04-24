@@ -61,3 +61,9 @@ Desktop.ini
 
 # Local signing secrets
 Config/Signing.xcconfig
+
+# VS Code (conservative: keep only shared configs)
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
