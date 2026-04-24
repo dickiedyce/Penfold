@@ -13,6 +13,12 @@ Penfold provides a complete stack for rendering and editing MultiMarkdown docume
 - Source-level undo/redo with word coalescing
 - A drop-in `MMDTextView` (NSView / UIView) and SwiftUI bridge
 
+## Test App
+
+`PenfoldTestApp` is a minimal macOS demo included in the `Sources/PenfoldTestApp` target. It shows a split-pane window: the left pane is a live WYSIWYG editor built on `MMDTextView`, and the right pane renders the same document as HTML in a `WKWebView`. Edits in the editor update the AST on every keystroke; pressing **Refresh** (or waiting for the next keystroke) regenerates the HTML preview.
+
+![Penfold TestApp screenshot](TestApp.png)
+
 ## Requirements
 
 - macOS 13+ / iOS 16+
@@ -27,13 +33,14 @@ Penfold provides a complete stack for rendering and editing MultiMarkdown docume
 
 ## Phases
 
-| Phase | Scope                                | Status      |
-| ----- | ------------------------------------ | ----------- |
-| 1     | Parser + Renderer                    | In progress |
-| 2     | Text Storage + Edit Behaviour + Undo | Planned     |
-| 3     | MMDTextView + TestApp                | Planned     |
-| 4     | Roundtrip tests + HTML Export        | Planned     |
+| Phase | Scope                                | Status   |
+| ----- | ------------------------------------ | -------- |
+| 1     | Parser + Renderer                    | Complete |
+| 2     | Text Storage + Edit Behaviour + Undo | Complete |
+| 3     | MMDTextView + TestApp                | Complete |
+| 4     | Roundtrip tests + HTML Export        | Complete |
+| 5     | Working demo app + WYSIWYG inline    | Complete |
 
 ## License
 
-TBD
+MIT — see [LICENSE](LICENSE).
