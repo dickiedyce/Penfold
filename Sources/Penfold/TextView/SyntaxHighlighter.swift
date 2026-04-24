@@ -25,7 +25,7 @@ enum SyntaxHighlighter {
             attributes: [.font: theme.bodyFont, .foregroundColor: theme.bodyColor]
         )
 
-        // Walk line by line and apply block-level attributes.
+        // Block-level pass — walk line by line
         var pos = 0
         while pos < len {
             var lineEnd = pos
@@ -59,7 +59,80 @@ enum SyntaxHighlighter {
             pos = lineEnd + 1
         }
 
+        // Inline pass — bold, italic, inline code
+        // Bold: **...** or __...__
+        // Apply bold font to the content span; dim the markers.
+        applyInlinePattern(
+            pattern: #"\*\*(.+?)\*\*|__(.+?)__"#,
+            to: result,
+            contentFont: boldFont(base: theme.bodyFont),
+            markerColor: theme.bodyColor.withAlphaComponent(0.35)
+        )
+
+        // Italic: *...* or _..._  (single, not double)
+        applyInlinePattern(
+            pattern: #"(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)|(?<!_)_(?!_)(.+?)(?<!_)_(?!_)"#,
+            to: result,
+            contentFont: italicFont(base: theme.bodyFont),
+            markerColor: theme.bodyColor.withAlphaComponent(0.35)
+        )
+
+        // Inline code: `...`
+        applyInlinePattern(
+            pattern: #"`([^`]+)`"#,
+            to: result,
+            contentFont: theme.codeFont,
+            markerColor: theme.bodyColor.withAlphaComponent(0.35)
+        )
+
         assert(result.length == len, "SyntaxHighlighter must not change string length")
         return result
     }
+
+    // MARK: - Inline helpers
+
+    /// Apply font to capture-group content and dim the markers for all matches.
+    private static func applyInlinePattern(
+        pattern: String,
+        to string: NSMutableAttributedString,
+        contentFont: PlatformFont,
+        markerColor: PlatformColor
+    ) {
+        guard let regex = try? NSRegularExpression(pattern: pattern, options: [.dotMatchesLineSeparators]) else { return }
+        let fullRange = NSRange(location: 0, length: string.length)
+        let matches = regex.matches(in: string.string, range: fullRange)
+        for match in matches {
+            // Dim the entire match (markers + content)
+            string.addAttribute(.foregroundColor, value: markerColor, range: match.range)
+            // Re-apply bold/italic font and full colour to the first non-empty capture group
+            for g in 1..<match.numberOfRanges {
+                let groupRange = match.range(at: g)
+                guard groupRange.location != NSNotFound, groupRange.length > 0 else { continue }
+                string.addAttributes([
+                    .font: contentFont,
+                    .foregroundColor: string.attribute(.foregroundColor, at: groupRange.location, effectiveRange: nil)
+                        ?? PlatformColor.labelColor
+                ], range: groupRange)
+                break
+            }
+        }
+    }
+
+    // MARK: - Font derivation
+
+    #if canImport(AppKit)
+    private static func boldFont(base: NSFont) -> NSFont {
+        NSFontManager.shared.convert(base, toHaveTrait: .boldFontMask)
+    }
+    private static func italicFont(base: NSFont) -> NSFont {
+        NSFontManager.shared.convert(base, toHaveTrait: .italicFontMask)
+    }
+    #elseif canImport(UIKit)
+    private static func boldFont(base: UIFont) -> UIFont {
+        UIFont(descriptor: base.fontDescriptor.withSymbolicTraits(.traitBold) ?? base.fontDescriptor, size: base.pointSize)
+    }
+    private static func italicFont(base: UIFont) -> UIFont {
+        UIFont(descriptor: base.fontDescriptor.withSymbolicTraits(.traitItalic) ?? base.fontDescriptor, size: base.pointSize)
+    }
+    #endif
 }
