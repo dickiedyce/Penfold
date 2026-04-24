@@ -21,10 +21,15 @@ public struct HTMLExporter {
         """
     }
 
-    /// Produce an HTML fragment (no <html>/<body> wrapper).
+    /// Produce an HTML fragment from a live document (requires MainActor).
     @MainActor
     public func exportFragment(_ document: MMDDocument) -> String {
         return renderNode(document.ast.node)
+    }
+
+    /// Produce an HTML fragment directly from an AST node (no actor isolation required).
+    public func renderFragment(_ node: ASTNode) -> String {
+        renderNode(node)
     }
 
     // MARK: - Node rendering
@@ -34,13 +39,15 @@ public struct HTMLExporter {
         case .document(let children):
             return children.map(renderNode).joined()
         case .heading(let level, let children):
-            return "<h\(level)>\(renderInlines(children))</h\(level)>\n"
+            let id = headingSlug(from: children)
+            let idAttr = id.isEmpty ? "" : " id=\"\(id)\""
+            return "<h\(level)\(idAttr)>\(renderInlines(children))</h\(level)>\n"
         case .paragraph(let children):
             return "<p>\(renderInlines(children))</p>\n"
         case .blockquote(let children):
             return "<blockquote>\n\(children.map(renderNode).joined())</blockquote>\n"
         case .codeBlock(let lang, let text):
-            let langAttr = lang.map { " class=\"language-\($0)\"" } ?? ""
+            let langAttr = lang.map { " class=\"\($0)\"" } ?? ""
             return "<pre><code\(langAttr)>\(escape(text))</code></pre>\n"
         case .orderedList(let start, let items):
             let attr = start != 1 ? " start=\"\(start)\"" : ""
@@ -66,11 +73,11 @@ public struct HTMLExporter {
             html += "</tbody>\n</table>\n"
             return html
         case .thematicBreak:
-            return "<hr>\n"
+            return "<hr />\n"
         case .footnoteDefinition(let label, let children):
             return "<div id=\"fn:\(escape(label))\" class=\"footnote\">\(renderInlines(children))</div>\n"
         case .metadata:
-            return "" // Metadata is not rendered in HTML body
+            return ""
         case .text, .softBreak, .hardBreak, .emphasis, .strong, .strikethrough, .highlight,
              .inlineCode, .link, .image, .footnoteReference, .citation, .math:
             return renderInline(node)
@@ -102,14 +109,20 @@ public struct HTMLExporter {
         case .citation(let key):
             return "<span class=\"citation\">\(escape(key))</span>"
         case .math(let expr, let display):
-            return display ? "<p>\\[\(expr)\\]</p>" : "\\(\(expr)\\)"
+            // Inline math: <span class="math">\(...\)</span>
+            // Display math: \[...\] (parent paragraph provides the <p> wrapper)
+            return display ? "\\[\(expr)\\]" : "<span class=\"math\">\\(\(expr)\\)</span>"
         default:
             return renderNode(node)
         }
     }
 
     private func renderListItem(_ item: ListItem) -> String {
-        item.children.map(renderNode).joined()
+        // Tight list item: single paragraph → strip <p> wrapper for clean <li> output
+        if item.children.count == 1, case .paragraph(let inlines) = item.children[0] {
+            return renderInlines(inlines)
+        }
+        return item.children.map(renderNode).joined()
     }
 
     private func renderTableRow(_ row: TableRow, isHeader: Bool) -> String {
@@ -119,6 +132,24 @@ public struct HTMLExporter {
             return "<\(tag)\(align)>\(renderInlines(cell.children))</\(tag)>"
         }.joined()
         return "<tr>\(cells)</tr>\n"
+    }
+
+    // MARK: - Heading ID (slug)
+
+    private func headingSlug(from children: [ASTNode]) -> String {
+        let text = children.map { plainText(of: $0) }.joined()
+        return text.lowercased().filter { $0.isLetter || $0.isNumber }
+    }
+
+    private func plainText(of node: ASTNode) -> String {
+        switch node {
+        case .text(let s): return s
+        case .emphasis(let c), .strong(let c), .strikethrough(let c), .highlight(let c):
+            return c.map(plainText).joined()
+        case .inlineCode(let s): return s
+        case .link(_, _, let c): return c.map(plainText).joined()
+        default: return ""
+        }
     }
 
     // MARK: - Helpers

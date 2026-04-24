@@ -68,9 +68,7 @@ struct HTMLRoundtripTests {
     func testH1ExportsAsH1() async throws {
         let doc = MMDDocument(source: "# Hello\n")
         let html = doc.exportHTML()
-        #expect(html.contains("<h1>"))
-        #expect(html.contains("Hello"))
-        #expect(html.contains("</h1>"))
+        #expect(html.contains("<h1 id=\"hello\">Hello</h1>"))
     }
 
     @MainActor
@@ -109,10 +107,53 @@ struct HTMLRoundtripTests {
     }
 
     @MainActor
-    @Test("Thematic break exports as <hr>")
+    @Test("Thematic break exports as <hr />")
     func testThematicBreakExports() async throws {
         let doc = MMDDocument(source: "---\n")
         let html = doc.exportHTML()
-        #expect(html.contains("<hr>"))
+        #expect(html.contains("<hr />"))
+    }
+}
+
+// MARK: - MMD6 fixture-based tests
+
+@Suite("Roundtrip — MMD6 fixtures")
+struct MMD6FixtureTests {
+
+    let parser = MMDParser(flavour: .multimarkdown6)
+    let exporter = HTMLExporter()
+
+    // Fixtures compared against real MMD6 CLI output (normalizer strips heading IDs)
+    @Test("MMD6 fixture", arguments: [
+        "ATXHeadings", "Paragraph", "Emphasis", "Links",
+        "Lists", "Code", "Blockquote", "ThematicBreak"
+    ])
+    func testMMD6Fixture(name: String) throws {
+        let fixture = try FixtureLoader.loadFixture(name: name, subdir: "mmd6")
+        let ast = try parser.parse(fixture.source)
+        let html = exporter.renderFragment(ast.node)
+        let normalized = HTMLNormalizer.normalize(html)
+        let expected = HTMLNormalizer.normalize(fixture.expectedHTML)
+        #expect(normalized == expected)
+    }
+}
+
+// MARK: - Custom extension fixture tests
+
+@Suite("Roundtrip — Custom extension fixtures")
+struct CustomFixtureTests {
+
+    let parser = MMDParser(flavour: .multimarkdown6)
+    let exporter = HTMLExporter()
+
+    // Fixtures compared against pre-saved Penfold reference HTML
+    @Test("Custom fixture", arguments: ["HelloWorld", "Highlight", "Strikethrough", "Math"])
+    func testCustomFixture(name: String) throws {
+        let fixture = try FixtureLoader.loadFixture(name: name, subdir: "custom")
+        let ast = try parser.parse(fixture.source)
+        let html = exporter.renderFragment(ast.node)
+        let normalized = HTMLNormalizer.normalize(html)
+        let expected = HTMLNormalizer.normalize(fixture.expectedHTML)
+        #expect(normalized == expected)
     }
 }

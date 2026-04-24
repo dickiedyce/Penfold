@@ -341,7 +341,10 @@ struct ParseContext {
             if let colonRange = line.range(of: ":") {
                 let key = String(line[line.startIndex..<colonRange.lowerBound]).trimmingCharacters(in: .whitespaces)
                 let value = String(line[colonRange.upperBound...]).trimmingCharacters(in: .whitespaces)
-                guard !key.isEmpty, key.first?.isLetter == true else { pos = lineStart; break }
+                // Keys must start with a letter and contain only letters, digits, spaces, hyphens, underscores
+                let validKey = !key.isEmpty && key.first?.isLetter == true &&
+                    key.allSatisfy({ $0.isLetter || $0.isNumber || $0 == " " || $0 == "-" || $0 == "_" })
+                guard validKey else { pos = lineStart; break }
                 _ = consumeLine()
                 pairs.append(MetadataPair(key: key, value: value))
             } else {
@@ -594,7 +597,14 @@ struct InlineScanner {
                 var count = 0
                 while !isAtEnd, currentChar() == delim { advance(); count += 1 }
                 let inner = consumeUntil(closing: String(repeating: String(delim), count: count))
-                if count == 2 {
+                if count >= 3 {
+                    // ***text*** → <strong><em>text</em></strong>
+                    var si = InlineScanner(text: inner, baseOffset: start + count, flavour: flavour)
+                    let innerNodes = si.scan()
+                    let emphNode = ASTNode.emphasis(children: innerNodes.map(\.node))
+                    let range = SourceRange(start: start, end: utf16Offset)
+                    results.append(LocatedNode(node: .strong(children: [emphNode]), range: range))
+                } else if count == 2 {
                     var s2 = InlineScanner(text: inner, baseOffset: start + 2, flavour: flavour)
                     let nodes = s2.scan()
                     let range = SourceRange(start: start, end: utf16Offset)
@@ -779,14 +789,28 @@ struct InlineScanner {
         }
         guard !isAtEnd, currentChar() == "(" else { pos = saved; return nil }
         advance() // (
+        // Skip leading whitespace
+        while !isAtEnd, currentChar() == " " || currentChar() == "\t" { advance() }
         var url = ""
-        while !isAtEnd, currentChar() != ")" { url.append(currentChar()); advance() }
-        guard !isAtEnd else { pos = saved; return nil }
+        while !isAtEnd, currentChar() != ")" && currentChar() != "\"" && currentChar() != "'" {
+            url.append(currentChar()); advance()
+        }
+        url = url.trimmingCharacters(in: .whitespaces)
+        var title: String? = nil
+        if !isAtEnd, currentChar() == "\"" || currentChar() == "'" {
+            let q = currentChar(); advance()
+            var t = ""
+            while !isAtEnd, currentChar() != q { t.append(currentChar()); advance() }
+            if !isAtEnd { advance() } // closing quote
+            title = t
+        }
+        while !isAtEnd, currentChar() == " " || currentChar() == "\t" { advance() }
+        guard !isAtEnd, currentChar() == ")" else { pos = saved; return nil }
         advance() // )
         var linkScanner = InlineScanner(text: linkText, baseOffset: startOffset + 1, flavour: flavour)
         let nodes = linkScanner.scan()
         let range = SourceRange(start: startOffset, end: utf16Offset)
-        return LocatedNode(node: .link(url: url, title: nil, children: nodes.map(\.node)), range: range)
+        return LocatedNode(node: .link(url: url, title: title, children: nodes.map(\.node)), range: range)
     }
 
     private mutating func tryParseImage(startOffset: Int) -> LocatedNode? {
