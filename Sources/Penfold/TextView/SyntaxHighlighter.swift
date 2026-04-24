@@ -25,8 +25,52 @@ enum SyntaxHighlighter {
             attributes: [.font: theme.bodyFont, .foregroundColor: theme.bodyColor]
         )
 
+        // Front matter pass — must run first so block pass doesn't misread --- as thematic break
+        var blockStart = 0
+        if source.hasPrefix("---") {
+            let nsSource2 = source as NSString
+            // Find the closing ---
+            var searchPos = 3
+            // skip the opening --- line
+            while searchPos < len && nsSource2.character(at: searchPos) != UInt16(("\n" as UnicodeScalar).value) {
+                searchPos += 1
+            }
+            searchPos += 1 // skip newline
+            var closingPos: Int? = nil
+            while searchPos < len {
+                // Check if this line starts with ---
+                if searchPos + 3 <= len && nsSource2.substring(with: NSRange(location: searchPos, length: 3)) == "---" {
+                    var end = searchPos + 3
+                    while end < len && nsSource2.character(at: end) != UInt16(("\n" as UnicodeScalar).value) { end += 1 }
+                    closingPos = end
+                    break
+                }
+                // Skip to next line
+                while searchPos < len && nsSource2.character(at: searchPos) != UInt16(("\n" as UnicodeScalar).value) {
+                    searchPos += 1
+                }
+                searchPos += 1
+            }
+            if let closing = closingPos {
+                let fmRange = NSRange(location: 0, length: closing)
+                result.addAttributes([
+                    .font: theme.codeFont,
+                    .foregroundColor: theme.bodyColor.withAlphaComponent(0.55)
+                ], range: fmRange)
+                // Key names: colorise "Key:" portions
+                let fmString = nsSource2.substring(with: fmRange)
+                if let keyRegex = try? NSRegularExpression(pattern: #"^([A-Za-z][\w -]*):"#, options: .anchorsMatchLines) {
+                    for m in keyRegex.matches(in: fmString, range: NSRange(location: 0, length: fmString.utf16.count)) {
+                        let keyRange = NSRange(location: m.range.location, length: m.range.length)
+                        result.addAttribute(.foregroundColor, value: theme.headingColor(2), range: keyRange)
+                    }
+                }
+                blockStart = closing + 1 // block pass starts after front matter
+            }
+        }
+
         // Block-level pass — walk line by line
-        var pos = 0
+        var pos = blockStart
         while pos < len {
             var lineEnd = pos
             while lineEnd < len && nsSource.character(at: lineEnd) != UInt16(("\n" as UnicodeScalar).value) {
@@ -59,9 +103,16 @@ enum SyntaxHighlighter {
             pos = lineEnd + 1
         }
 
-        // Inline pass — bold, italic, inline code
+        // Inline pass — must apply bold-italic BEFORE bold and italic
+        // Bold-italic: ***...*** or ___...___
+        applyInlinePattern(
+            pattern: #"\*\*\*(.+?)\*\*\*|___(.+?)___"#,
+            to: result,
+            contentFont: boldItalicFont(base: theme.bodyFont),
+            markerColor: theme.bodyColor.withAlphaComponent(0.35)
+        )
+
         // Bold: **...** or __...__
-        // Apply bold font to the content span; dim the markers.
         applyInlinePattern(
             pattern: #"\*\*(.+?)\*\*|__(.+?)__"#,
             to: result,
@@ -127,12 +178,19 @@ enum SyntaxHighlighter {
     private static func italicFont(base: NSFont) -> NSFont {
         NSFontManager.shared.convert(base, toHaveTrait: .italicFontMask)
     }
+    private static func boldItalicFont(base: NSFont) -> NSFont {
+        let bold = NSFontManager.shared.convert(base, toHaveTrait: .boldFontMask)
+        return NSFontManager.shared.convert(bold, toHaveTrait: .italicFontMask)
+    }
     #elseif canImport(UIKit)
     private static func boldFont(base: UIFont) -> UIFont {
         UIFont(descriptor: base.fontDescriptor.withSymbolicTraits(.traitBold) ?? base.fontDescriptor, size: base.pointSize)
     }
     private static func italicFont(base: UIFont) -> UIFont {
         UIFont(descriptor: base.fontDescriptor.withSymbolicTraits(.traitItalic) ?? base.fontDescriptor, size: base.pointSize)
+    }
+    private static func boldItalicFont(base: UIFont) -> UIFont {
+        UIFont(descriptor: base.fontDescriptor.withSymbolicTraits([.traitBold, .traitItalic]) ?? base.fontDescriptor, size: base.pointSize)
     }
     #endif
 }

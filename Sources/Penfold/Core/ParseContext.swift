@@ -36,9 +36,13 @@ struct ParseContext {
         let start = pos
         var children: [LocatedNode] = []
 
-        // Phase 1: metadata block (MMD front-matter) must appear first
-        if flavour.contains(.metadata), let meta = parseMetadataBlock() {
-            children.append(meta)
+        // Phase 1: metadata block — try YAML front matter (---) first, then MMD key:value
+        if flavour.contains(.metadata) {
+            if let meta = parseYAMLFrontMatter() {
+                children.append(meta)
+            } else if let meta = parseMetadataBlock() {
+                children.append(meta)
+            }
         }
 
         while !isAtEnd {
@@ -324,6 +328,37 @@ struct ParseContext {
     }
 
     // MARK: MMD Metadata block
+
+    private mutating func parseYAMLFrontMatter() -> LocatedNode? {
+        let saved = pos
+        let start = utf16Offset
+        // Must start with exactly "---" on the first line
+        let firstLine = peekLine()
+        guard firstLine == "---" else { return nil }
+        _ = consumeLine()
+        var pairs: [MetadataPair] = []
+        while !isAtEnd {
+            let line = peekLine()
+            if line == "---" || line == "..." {
+                _ = consumeLine()
+                break
+            }
+            if let colonRange = line.range(of: ":") {
+                let key = String(line[line.startIndex..<colonRange.lowerBound]).trimmingCharacters(in: .whitespaces)
+                let value = String(line[colonRange.upperBound...]).trimmingCharacters(in: .whitespaces)
+                let validKey = !key.isEmpty && key.first?.isLetter == true &&
+                    key.allSatisfy({ $0.isLetter || $0.isNumber || $0 == " " || $0 == "-" || $0 == "_" })
+                if validKey {
+                    pairs.append(MetadataPair(key: key, value: value))
+                }
+            }
+            _ = consumeLine()
+        }
+        guard !pairs.isEmpty else { pos = saved; return nil }
+        skipBlankLines()
+        let range = SourceRange(start: start, end: utf16Offset)
+        return LocatedNode(node: .metadata(pairs: pairs), range: range)
+    }
 
     private mutating func parseMetadataBlock() -> LocatedNode? {
         let saved = pos
