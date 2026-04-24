@@ -10,11 +10,17 @@ let package = Package(
     ],
     products: [
         .library(name: "Penfold", targets: ["Penfold"]),
+        .executable(name: "PenfoldTestApp", targets: ["PenfoldTestApp"]),
     ],
     targets: [
         .target(
             name: "Penfold",
             path: "Sources/Penfold"
+        ),
+        .executableTarget(
+            name: "PenfoldTestApp",
+            dependencies: ["Penfold"],
+            path: "Sources/PenfoldTestApp"
         ),
         .testTarget(
             name: "PenfoldTests",
