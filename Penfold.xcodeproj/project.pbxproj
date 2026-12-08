@@ -330,6 +330,7 @@
 				FA58C2882127C3DA08764330 /* Sources */,
 				AAFC11BD0265E20EF80303BE /* Frameworks */,
 				EE858D85904F6BCD16D1CE28 /* Embed Frameworks */,
+				82E5C95F87A20702767F0BC6 /* Re-sign and Install */,
 			);
 			buildRules = (
 			);
@@ -350,7 +351,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = YES;
-				LastUpgradeCheck = 1430;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					EEC3B6D1272BFB22F0AA2949 = {
 						ProvisioningStyle = Manual;
@@ -388,6 +389,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		82E5C95F87A20702767F0BC6 /* Re-sign and Install */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Re-sign and Install";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -euo pipefail\n\nAPP_PATH=\"${TARGET_BUILD_DIR}/${WRAPPER_NAME}\"\nENTITLEMENTS_PATH=\"${PROJECT_DIR}/Sources/PenfoldTestApp/PenfoldApp.entitlements\"\n\nif [[ \"${CODE_SIGNING_ALLOWED:-NO}\" != \"YES\" ]]; then\n  echo \"Code signing disabled for this configuration; skipping install step.\"\n  exit 0\nfi\n\nif [[ -z \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ]]; then\n  echo \"No signing identity available; skipping re-sign/install.\"\n  exit 0\nfi\n\nif [[ -f \"${ENTITLEMENTS_PATH}\" ]]; then\n  /usr/bin/codesign --force --options runtime --entitlements \"${ENTITLEMENTS_PATH}\" --sign \"${EXPANDED_CODE_SIGN_IDENTITY}\" \"${APP_PATH}\"\nelse\n  /usr/bin/codesign --force --options runtime --sign \"${EXPANDED_CODE_SIGN_IDENTITY}\" \"${APP_PATH}\"\nfi\n\n/usr/bin/codesign --verify --deep --strict --verbose=2 \"${APP_PATH}\"\n# Remove any existing bundle first: ditto merges into an existing\n# directory and can leave stale files behind.\n/bin/rm -rf \"/Applications/${WRAPPER_NAME}\"\n/usr/bin/ditto \"${APP_PATH}\" \"/Applications/${WRAPPER_NAME}\"\necho \"Installed ${WRAPPER_NAME} to /Applications\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		85B40F2CD9E9785C7A3EBD6E /* Sources */ = {
@@ -462,11 +485,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 2;
 				INFOPLIST_FILE = Sources/PenfoldTestApp/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MARKETING_VERSION = 0.1.0;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.10;
 			};
@@ -534,11 +559,13 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 2;
 				INFOPLIST_FILE = Sources/PenfoldTestApp/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MARKETING_VERSION = 0.1.0;
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.10;
 			};
@@ -585,7 +612,7 @@
 				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGN_IDENTITY = "";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -596,7 +623,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.penfold.Penfold;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
@@ -612,7 +639,7 @@
 				CODE_SIGNING_REQUIRED = NO;
 				CODE_SIGN_IDENTITY = "";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEFINES_MODULE = YES;
 				DYLIB_COMPATIBILITY_VERSION = 1;
 				DYLIB_CURRENT_VERSION = 1;
@@ -623,7 +650,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 0.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.penfold.Penfold;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;

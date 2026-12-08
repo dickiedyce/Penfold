@@ -1,6 +1,9 @@
 # Private
 /private/
 
+# Devjournal
+.devjournal.toml
+
 # macOS
 .DS_Store
 .AppleDouble
